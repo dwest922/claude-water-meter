@@ -1,0 +1,13 @@
+# Everything here is repo furniture, not part of the shipped extension.
+.git/**
+.github/**
+.gitignore
+.vscodeignore
+CONTRIBUTING.md
+test.js
+smoke.js
+scripts/**
+*.vsix
+node_modules/**
+
+# Shipped deliberately: extension.js, package.json, README.md, CHANGELOG.md, LICENSE.

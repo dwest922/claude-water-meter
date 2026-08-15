@@ -1,5 +1,8 @@
 # Claude Water Meter
 
+[![CI](https://github.com/dwest922/claude-water-meter/actions/workflows/ci.yml/badge.svg)](https://github.com/dwest922/claude-water-meter/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+
 An always-visible status bar estimate of the water footprint of your Claude Code usage,
 computed from the session transcripts already on your disk.
 
@@ -53,12 +56,24 @@ transfer. Each is real; none can be honestly attributed to a single session.
 
 ## Install
 
+It is not on the Marketplace. Take the `.vsix` from the
+[latest release](https://github.com/dwest922/claude-water-meter/releases/latest):
+
 ```bash
-npx @vscode/vsce package
 code --install-extension claude-water-meter-1.0.0.vsix
 ```
 
-Then reload the window. It activates on startup and needs no configuration.
+Or build it yourself — no dependencies to install first, Node 18+ is all it needs:
+
+```bash
+git clone https://github.com/dwest922/claude-water-meter.git
+cd claude-water-meter
+npm run package
+code --install-extension claude-water-meter-*.vsix --force
+```
+
+Then reload the window (**Developer: Reload Window**). It activates on startup, needs
+no configuration, and appears at the right-hand end of the status bar as `⚗ ~412 mL`.
 
 ## Settings
 
@@ -95,13 +110,32 @@ the extension's global storage.
 ## Testing
 
 ```bash
-node test.js
+npm test       # unit maths and parsing
+npm run smoke  # the real activate() path, end to end
 ```
 
-Stubs the `vscode` module, replays every real transcript through the extension's own
-parser, and asserts the unit maths and formatting. It prints the aggregate so you can
-check it against an independent count.
+`npm test` stubs the `vscode` module, replays every real transcript through the
+extension's own parser, and asserts the unit maths and formatting. It prints the
+aggregate so you can check it against an independent count. It passes with no
+transcripts present.
+
+`npm run smoke` drives `activate()` against a stubbed extension host — status bar,
+tooltip, command registration, webview HTML for all four scopes — catching crashes that
+pure-logic tests cannot. It needs transcripts to be meaningful; if this machine has
+none, synthesise some first:
+
+```bash
+export HOME=/tmp/fakehome && mkdir -p "$HOME"
+npm run fixture && npm run smoke
+```
+
+Both run in CI on Node 18, 20 and 22.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Better coefficients — with a citation — are the
+most valuable contribution available.
 
 ## Licence
 
-MIT.
+MIT. See [LICENSE](LICENSE).

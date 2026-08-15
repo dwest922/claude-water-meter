@@ -88,7 +88,8 @@ function check(name, actual, expected) {
   console.log(`  water   ~${__test.fmtLitres(w.litres)}  (${__test.fmtLitres(w.low)} – ${__test.fmtLitres(w.high)})\n`);
 
   const days = Object.keys(byDay).sort();
-  console.log(`day buckets: ${days.length}  (${days[0]} … ${days[days.length - 1]})\n`);
+  const span = days.length ? `  (${days[0]} … ${days[days.length - 1]})` : '  (no transcripts on this machine)';
+  console.log(`day buckets: ${days.length}${span}\n`);
 
   console.log('UNIT CHECKS');
   // 1M output tokens @ 0.6 Wh/1k = 600 Wh = 0.6 kWh; x 1.8 L/kWh = 1.08 L

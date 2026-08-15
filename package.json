@@ -5,9 +5,31 @@
   "version": "1.0.0",
   "publisher": "duncan",
   "license": "MIT",
-  "engines": { "vscode": "^1.90.0" },
-  "categories": ["Other"],
+  "author": "Duncan Windsor",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dwest922/claude-water-meter.git"
+  },
+  "bugs": { "url": "https://github.com/dwest922/claude-water-meter/issues" },
+  "homepage": "https://github.com/dwest922/claude-water-meter#readme",
+  "engines": { "vscode": "^1.90.0", "node": ">=18" },
+  "categories": ["Other", "Visualization"],
+  "keywords": [
+    "claude",
+    "claude code",
+    "water",
+    "sustainability",
+    "energy",
+    "tokens",
+    "status bar"
+  ],
   "main": "./extension.js",
+  "scripts": {
+    "test": "node test.js",
+    "smoke": "node smoke.js",
+    "fixture": "node scripts/make-fixture.js",
+    "package": "npx --yes @vscode/vsce package"
+  },
   "activationEvents": ["onStartupFinished"],
   "contributes": {
     "commands": [
